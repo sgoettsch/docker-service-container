@@ -1,4 +1,4 @@
-FROM ghcr.io/php/pie:bin@sha256:3fca03c16df842d02b654dc382db3756058d9c128064f57cace14f8728779ce9 AS pie-installer
+FROM ghcr.io/php/pie:bin@sha256:2ca18ec63249ff2d8b9936afeea88ab2e9225041980c16b7ad99ce0fccb014a6 AS pie-installer
 
 ### ------------------------------------------------
 ### Builder stage – OpenSwoole
