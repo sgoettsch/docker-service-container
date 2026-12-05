@@ -3,7 +3,7 @@ FROM ghcr.io/php/pie:bin@sha256:2ca18ec63249ff2d8b9936afeea88ab2e9225041980c16b7
 ### ------------------------------------------------
 ### Builder stage – OpenSwoole
 ### ------------------------------------------------
-FROM ghcr.io/phpstan/phpstan:latest-php8.3@sha256:9c80ce646b3aa21fb0bae0039600673c3fa2dcb5851fc1e5b9a7902a23288198 AS openswoole-builder
+FROM ghcr.io/phpstan/phpstan:latest-php8.3@sha256:5ab19dee004c41bd6067e2ded5f93f55f17daf4483be74f2c6cefad744fefe7b AS openswoole-builder
 
 # Openswoole
 # renovate: datasource=github-tags depName=openswoole/swoole-src versioning=semver
@@ -25,7 +25,7 @@ RUN git checkout ${OPENSWOOLE_VERSION} && \
 ### ------------------------------------------------
 ### Final image
 ### ------------------------------------------------
-FROM ghcr.io/phpstan/phpstan:latest-php8.3@sha256:9c80ce646b3aa21fb0bae0039600673c3fa2dcb5851fc1e5b9a7902a23288198
+FROM ghcr.io/phpstan/phpstan:latest-php8.3@sha256:5ab19dee004c41bd6067e2ded5f93f55f17daf4483be74f2c6cefad744fefe7b
 
 RUN apk add --no-cache icu-dev libxml2-dev libzip-dev linux-headers && \
     docker-php-ext-install intl soap mysqli sockets xml zip
