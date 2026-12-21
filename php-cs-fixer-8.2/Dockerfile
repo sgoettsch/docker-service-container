@@ -1,5 +1,5 @@
 # Builder stage – download the pinned php-cs-fixer phar
-FROM php:8.2-cli-alpine@sha256:e28f6aefd4870b9a7b4d0d0e9c116a001f7456080a7681f0b81b2b043599119b AS builder
+FROM php:8.2-cli-alpine@sha256:f3a0714a115a032a080de9d1d7d09c4d9e414c25a8b9bdb49c6028a8d0474eb5 AS builder
 
 RUN apk add --no-cache curl
 
@@ -11,7 +11,7 @@ RUN curl -sS -L "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/download/
     && php /usr/bin/php-cs-fixer --version
 
 # Final image
-FROM php:8.2-cli-alpine@sha256:e28f6aefd4870b9a7b4d0d0e9c116a001f7456080a7681f0b81b2b043599119b
+FROM php:8.2-cli-alpine@sha256:f3a0714a115a032a080de9d1d7d09c4d9e414c25a8b9bdb49c6028a8d0474eb5
 
 COPY --from=builder /usr/bin/php-cs-fixer /usr/bin/php-cs-fixer
 
